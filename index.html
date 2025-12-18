@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <title>Website Layout Modern</title>
+    <style>
+        * { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body { 
+    background-color: #f5f5f5; 
+    color: #333; 
+    line-height: 1.6; 
+}
+
+/* Container */
+.container { 
+    max-width: 1200px; 
+    margin: 0 auto; 
+    padding: 0 20px; 
+}
+
+/* Header */
+header {
+    background-color: #2c3e50; 
+    color: white; 
+    padding: 1rem 0; 
+    position: sticky;
+    top: 0; 
+    z-index: 100; 
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); 
+}
+.header-content { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+}
+
+nav ul { 
+    display: flex; 
+    list-style: none; 
+}
+nav ul li { 
+    margin-left: 1.5rem; 
+}
+nav ul li a { 
+    color: white; 
+    text-decoration: none; 
+    font-weight: 500; 
+    transition: color 0.3s;
+    padding: 0.5rem 0;
+}
+nav ul li a:hover {
+    color: #3498db;
+}
+
+.mobile-menu { 
+    display: none; 
+    font-size: 1.5rem; 
+    cursor: pointer; 
+}
+
+/* Hero Section */
+.hero {
+    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://source.unsplash.com/random/1200x600?website-design') no-repeat center center/cover; 
+    color: white;
+    height: 80vh; 
+    display: flex; 
+    align-items: center; 
+    text-align: center; 
+}
+.hero-content {
+    max-width: 800px; 
+    margin: 0 auto; 
+}
+.hero h1 { 
+    font-size: 3rem; 
+    margin-bottom: 1rem; 
+}
+.hero p { 
+    font-size: 1.2rem; 
+    margin-bottom: 2rem; 
+}
+
+.btn { 
+    display: inline-block; 
+    background-color: #3498db; 
+    color: white; 
+    padding: 0.8rem 1.5rem; 
+    border: none;
+    border-radius: 5px; 
+    text-decoration: none; 
+    font-weight: bold; 
+    transition: background-color 0.3s; 
+    cursor: pointer;
+}
+.btn:hover { 
+    background-color: #2980b9; 
+}
+
+/* Main Content */
+.main-content {
+    padding: 4rem 0;
+}
+
+.section-title { 
+    text-align: center; 
+    margin-bottom: 3rem; 
+}
+.section-title h2 { 
+    font-size: 2.5rem; 
+    color: #2c3e50; 
+    margin-bottom: 1rem; 
+}
+.section-title p { 
+    color: #7f8c8d; 
+    max-width: 700px; 
+    margin: 0 auto; 
+}
+
+/* Features Section */
+.features { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem; 
+    margin-bottom: 4rem; 
+}
+.features-card { 
+    background-color: white; 
+    border-radius: 8px; 
+    padding: 2rem;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05); 
+    transition: transform 0.3s, box-shadow 0.3s; 
+}
+.features-card:hover { 
+    transform: translateY(-10px); 
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1); 
+}
+.features-icon { 
+    font-size: 2.5rem; 
+    color: #3498db; 
+    margin-bottom: 1rem; 
+}
+.features-card h3 { 
+    font-size: 1.5rem; 
+    margin-bottom: 1rem; 
+    color: #2c3e50; 
+}
+
+/* About Section */
+#about { 
+    padding: 4rem 0;
+    background-color: #f5f5f5;
+}
+.about { 
+    display: grid; 
+    grid-template-columns: 1fr 1fr; 
+    gap: 3rem; 
+    align-items: center; 
+    margin-bottom: 4rem ;
+}
+.about-image img { 
+    width: 100%; 
+    border-radius: 8px; 
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1); 
+}
+.about-content h2 { 
+    font-size: 2.2rem; 
+    margin-bottom: 1.5rem; 
+    color: #2c3e50; 
+}
+.about-content p { 
+    margin-bottom: 1.5rem; 
+    color: #555; 
+}
+
+/* Testimonials */
+#testimonials { 
+    padding: 4rem 0;
+}
+.testimonials { 
+    background-color: #2c3e50; 
+    color: white; 
+    margin-bottom: 4rem; 
+}
+.testimonial-grid { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+.testimonial-card { 
+    background-color: rgba(255, 255, 255, 0.1); 
+    padding: 2rem;
+    border-radius: 8px; 
+}
+.testimonial-text { 
+    font-style: italic; 
+    margin-bottom: 1.5rem; 
+}
+.testimonial-author { 
+    display: flex; 
+    align-items: center; 
+}
+
+.author-avatar { 
+    width: 50px; 
+    height: 50px; 
+    border-radius: 50%; 
+    background-color: #3498db; 
+    margin-right: 1rem ;
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    font-weight: bold; 
+}
+
+/* Contact Section */
+#contact { 
+    padding: 4rem 0; 
+    margin-bottom: 4rem; 
+    background-color: #f5f5f5;
+}
+.contact-form { 
+    max-width: 600px; 
+    margin: 0 auto; 
+    background-color: white; 
+    padding: 2rem; 
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05); 
+}
+
+.form-group { 
+    margin-bottom: 1.5rem; 
+}
+.form-group label { 
+    display: block; 
+    margin-bottom: 0.5rem; 
+    font-weight: 500; 
+}
+.form-group input,
+.form-group textarea { 
+    width: 100%; 
+    padding: 0.8rem; 
+    border: 1px solid #ddd; 
+    border-radius: 5px;
+    font-size: 1rem; 
+}
+.form-group textarea { 
+    height: 150px; 
+    resize: vertical; 
+}
+
+/* Footer */
+footer { 
+    background-color: #2c3e50; 
+    color: white; 
+    padding: 3rem 0 1rem; 
+}
+.footer-content { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); 
+    gap: 2rem;
+    margin-bottom: 2rem; 
+}
+.footer-column h3 { 
+    font-size: 1.3rem; 
+    margin-bottom: 1.5rem; 
+    position: relative; 
+    padding-bottom: 0.5rem; 
+}
+.footer-column h3::after { 
+    content: ''; 
+    position: absolute; 
+    left: 0; 
+    bottom: 0; 
+    width: 50px; 
+    height: 2px; 
+    background-color: #3498db;
+}
+.footer-column ul { 
+    list-style: none; 
+}
+.footer-column ul li { 
+    margin-bottom: 0.8rem; 
+}
+.footer-column ul li a { 
+    color: #bdc3c7; 
+    text-decoration: none; 
+    transition: color 0.3s; 
+}
+.footer-column ul li a:hover { 
+    color: #3498db;
+}
+
+.social-links { 
+    display: flex; 
+    gap: 1rem; 
+}
+.social-links a { 
+    display: inline-flex; 
+    align-items: center; 
+    justify-content: center; 
+    width: 40px; 
+    height: 40px;
+    background-color: rgba(255, 255, 255, 0.1); 
+    border-radius: 50%; 
+    color: white; 
+    text-decoration: none; 
+    transition: background-color 0.3s; 
+}
+.social-links a:hover { 
+    background-color: #3498db; 
+}
+
+.copyright { 
+    text-align: center; 
+    padding-top: 2rem; 
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    color: #bdc3c7; 
+    font-size: 0.9rem; 
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+.about { 
+    grid-template-columns: 1fr; 
+}
+.about-image { 
+    order: -1; 
+}
+}
+
+@media (max-width: 768px) {
+.mobile-menu { 
+    display: block; 
+}
+
+nav ul { 
+    display: none; 
+    position: absolute; 
+    top: 100%; left: 0; 
+    width: 100%; 
+    background-color: #2c3e50; 
+    flex-direction: column; 
+    padding: 1rem 0; 
+}
+nav ul.show { 
+    display: flex; 
+}
+nav ul li {
+    margin: 0; 
+    text-align: center; 
+    }
+nav ul li a { 
+    display: block; 
+    padding: 0.8rem 0; 
+}
+
+.hero h1 { 
+    font-size: 2.2rem; 
+}
+.hero p { 
+    font-size: 1rem; 
+}
+}
+
+@media (max-width: 576px) {
+.hero h1 { 
+    font-size: 1.8rem; 
+}
+
+.section-title h2 { 
+    font-size: 2rem; 
+}
+
+.features-card, 
+.testimonial-card { 
+    padding: 1.5rem; 
+}
+}
+    </style>
+</head>
+
+<body>
+    
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">Web<span>Layout</span></div>
+                <div class="mobile-menu"> =</div>
+                <nav>
+                    <ul>
+                        <li><a href="#home">Beranda</a></li>
+                        <li><a href="#features">Fitur</a></li>
+                        <li><a href="#about">Tentang</a></li>
+                        <li><a href="#testimonials">Testimoni</a></li>
+                        <li><a href="#contact">Kontak</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+</header>
+
+<!-- Hero Section -->
+<section class="hero" id="home">
+    <div class="container">
+        <div class="hero-content">
+            <h1>Website Layout Modern & Responsif</h1>
+            <p>Solusi terbaik untuk kebutuhan website Anda dengan desain yang menarik dan performa optimal disemua perangkat.</p>
+            <a href="#contact" class="btn">Hubungi Kami</a>
+        </div>
+    </div>
+</section>
+
+<!-- Main Content -->
+<main class="main-content">
+    <div class="container">
+        
+        <!-- Features Section -->
+        <section id="features">
+            <div class="section-title">
+                <h2>Fitur Unggulan</h2>
+                <p>Kami menyediakan fitur terbaik untuk memenuhi kebutuhan website Anda</p>
+            </div>
+            <div class="features">
+                <div class="features-card">
+                    <div class="features-icon">📱</div>
+                    <h3>Desain Responsif</h3>
+                    <p>Website akan tampil optimal disemua perangkat, baik dekstop, tablet, maupun smarthphone</p>
+                </div>
+                <div class="features-card">
+                   <div class="feature-icon">⚡</div>
+                   <h3>Performa Cepat</h3>
+                   <p>Dibangun dengan teknologi terbaru untuk memastikan kecepatan loading yang optimal.</p> 
+                </div>
+                <div class="features-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Keamanan Terjamin</h3>
+                    <p>Dilengkapi dengan sistem keamanan terbaik untuk melindungi data dan informasi Anda .</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about">
+            <div class="about">
+                <div class="about-content">
+                  <h2>Tentang Kami</h2>
+                  <p>Kami adalah tim profesional yang berdedikasi untuk menciptakan website dengan desain modern dan fungsionalitas terbaik. </p>
+                  <p>Dengan pengalaman lebih dari 5 tahun di industri web development, kami telah membantu berbagai bisnis meningkatkan kehadiran online mereka.</p>
+                  <a href="#contact" class="btn">Pelajari Lebih Lanjut</a>
+                </div>
+                <div class="about-image">
+                  <img src="https://source.unsplash.com/random/600x400" alt="Tentang Kami">
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section id="testimonials">
+            <div class="testimonials">
+                <div class="container">
+                    <div class="section-title">
+                        <h2>Apa Kata Klien Kami</h2>
+                        <p>Berikut adalah beberapa testimoni dari klien yang telah menggunakan jasa kami</p>
+                    </div>
+                    <div class="testimonial-grid">
+                        <div class="testimonial-card">
+                            <div class="testimonial-text">
+                                "Website yang dibuat sangat responsif dan sesuai dengan kebutuhan bisnis kami. Proses pengerjaan cepat dan hasilnya memuaskan."
+                            </div>
+                            <div class="testimonial-author">
+                                <div class="author-avatar">AS</div>
+                                <div>
+                                    <h4>Ahmad Surya</h4>
+                                    <p>CEO TechSolution</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="testimonial-card">
+                            <div class="testimonial-text">
+                                "Tim sangat profesional dan komunikatif. Hasil akhir website melebihi ekspektasi kami. Sangat direkomendasikan!"
+                            </div>
+                            <div class="testimonial-author">
+                                <div class="author-avatar">RD</div>
+                                <div>
+                                    <h4>Rina Dewi</h4>
+                                    <p>Pemilik Butik Mewah</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="testimonial-card">
+                            <div class="testimonial-text">
+                                "Website yang dibuat membantu meningkatkan penjualan online kami secara signifikan. Desainnya modern dan user-friendly.
+                            </div>
+                            <div class="testimonial-author">
+                                <div class="author-avatar">BS</div>
+                                <div>
+                                    <h4>Budi Santoso</h4>
+                                    <p>Manager Toko Online</p>
+                                </div>
+                            </div>  
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact">
+            <div class="section-title">
+                <h2>Hubungi Kami</h2>
+                <p>Silakan hubungi kami untuk konsultasi atau informasi lebih lanjut</p>
+            </div>
+            <div class="contact-form">
+                <form>
+                    <div class="form-group">
+                        <label for="name">Nama Lengkap</label>
+                        <input type="text" id="name" placeholder="Masukkan nama lengkap">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" placeholder="Masukkan alamat email">
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">Subjek</label>
+                        <input type="text" id="subject" placeholder="Masukkan subjek pesan">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Pesan</label>
+                        <textarea id="message" placeholder="Tulis pesan Anda di sini"></textarea>
+                    </div>
+                    <button type="submit" class="btn">Krirm Pesan</button>
+                </form>
+            </div>
+        </section>
+    </div>
+</main>
+
+<!-- Footer -->
+<footer>
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>Tentang Kami</h3>
+                <p>Kami adalah tim profesional yang berdedikasi untuk menciptakan website dengan desain modern dan fungsionalitas terbaik.</p>
+                <div class="social-links">
+                    <a href="#">FB</a>
+                    <a href="#">TW</a>
+                    <a href="#">IG</a>
+                    <a href="#">LI</a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h3>Link Cepat</h3>
+                <ul>
+                    <li><a href="#home">Beranda</a></li>
+                    <li><a href="#features">Fitur</a></li>
+                    <li><a href="#about">Tentang</a></li>
+                    <li><a href="#testimonials">Testimoni</a></li>
+                    <li><a href="#contact">Kontak</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Layanan</h3>
+                <ul>
+                    <li><a href="#">Web Development</a></li>
+                    <li><a href="#">UI/UX Design</a></li>
+                    <li><a href="#">Digital Marketing</a></li>
+                    <li><a href="#">SEO Optimization</a></li>
+                    <li><a href="#">Maintenance</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Kontak</h3>
+                <ul>
+                    <li>J1. Contoh No. 123, Jakarta</li>
+                    <li>info@weblayout.com</li>
+                    <li>+62 812 3456 7890</li>
+                    <li>Senin - Jumat: 9:00 - 17:00</li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2023 WebLayout. All Rights Reserved.</p>
+        </div>
+    </div>
+</footer>
